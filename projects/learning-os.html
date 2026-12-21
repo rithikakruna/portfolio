@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning OS | K Rithika</title>
+<meta name="description" content="Multi-tenant education management SaaS for colleges and training institutes. Working MVP under active development.">
+<meta property="og:title" content="Learning OS | K Rithika"><meta property="og:description" content="Multi-tenant education management SaaS for colleges and training institutes. Working MVP under active development."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23060B18%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2734%27 font-family=%27Georgia%27 text-anchor=%27middle%27 fill=%27white%27%3EKR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar">
+<a class="brand" href="../index.html">K Rithika</a>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul><li><a href="../index.html#about">About</a></li><li><a href="../index.html#education">Education</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#skills">Skills</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#certifications">Credentials</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+</div></header>
+
+<main id="main">
+<section class="dark"><div class="ph">
+<a class="back" href="../index.html#projects">&larr; All projects</a>
+<div class="kind">Personal project</div>
+<h1>Learning OS</h1>
+<p class="lead">An education management platform where many institutions share one system while each institution&#x27;s data stays isolated.</p>
+<div class="row"><a class="pill solid" data-link="repo:learning-os" hidden>View source on GitHub</a><a class="pill" href="../index.html#contact">Contact me</a></div>
+<dl class="meta"><div><dt>Type</dt><dd>Personal project</dd></div><div><dt>Status</dt><dd>MVP in development</dd></div><div><dt>Stack</dt><dd>NestJS, Next.js, PostgreSQL 16 (row-level security), TypeScript</dd></div></dl>
+</div></section>
+<div class="pb">
+<div class="blk"><h2>Screens</h2><div class="figs one"><figure><img src="../assets/img/learning-os-dashboard.jpg" alt="Institution dashboard, shown with demo data." loading="lazy"><figcaption>Institution dashboard, shown with demo data.</figcaption></figure></div></div>
+<div class="blk"><h2>The problem</h2><p style="margin:0;max-width:640px">Colleges and training institutes run admissions, timetables, attendance, fees, exams and certificates in separate tools or spreadsheets, and each institution has its own rules. Learning OS brings these together in one multi-tenant platform.</p></div>
+<div class="blk"><h2>What it does</h2><ul><li>Institutions, settings and academic structure (years, departments, programs, subjects, regulations, batches).</li><li>Admissions with a public enquiry form.</li><li>Students, staff and users, with role-based permissions and audit history.</li><li>Timetable and attendance.</li><li>Learning materials and assessments.</li><li>Fees, including offline fees and per-institution Razorpay test keys.</li><li>Exams, results, revaluation, marksheets and transcripts.</li><li>Certificates with a public verification page.</li><li>Communication, notifications and reports.</li></ul></div>
+<div class="blk"><h2>Technologies</h2><div class="chips"><span class="chip">NestJS</span><span class="chip">Next.js</span><span class="chip">PostgreSQL 16 (row-level security)</span><span class="chip">TypeScript</span><span class="chip">Node.js</span></div></div>
+<div class="blk"><h2>Status</h2><div class="note"><strong>Working MVP under active development. Not production-ready.</strong><br>Strict tenant isolation uses PostgreSQL row-level security. Published results cannot be recalculated or edited outside a controlled revaluation, and these protections are covered by the project&#x27;s automated tests.</div></div>
+<div class="blk"><h2>Not built yet</h2><ul><li>Required two-step sign-in for privileged roles (it is optional today).</li><li>Object storage and malware scanning for uploaded files (files are stored on local disk).</li><li>Real payment and email provider testing (payments were tested only against a stand-in gateway, not Razorpay itself).</li><li>Backups, hosting, CI, load testing and an accessibility audit.</li><li>Validation of grade, SGPA/CGPA, fee and attendance calculations against real institution data (tested with made-up data only).</li><li>Hall tickets and attendance-based exam eligibility.</li></ul></div>
+</div></main>
+<section class="dark"><div class="legal" style="padding-top:28px">&copy; 2026 K Rithika &middot; Tamil Nadu, India</div></section>
+<script src="../assets/js/links.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

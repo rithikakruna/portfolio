@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making Cloud Data Secure with an Efficient Merkle-Based Data Auditing Method | K Rithika</title>
+<meta name="description" content="Block-level integrity auditing of encrypted cloud data using a Merkle tree, with PASS/FAIL verification.">
+<meta property="og:title" content="Making Cloud Data Secure with an Efficient Merkle-Based Data Auditing Method | K Rithika"><meta property="og:description" content="Block-level integrity auditing of encrypted cloud data using a Merkle tree, with PASS/FAIL verification."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23060B18%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2734%27 font-family=%27Georgia%27 text-anchor=%27middle%27 fill=%27white%27%3EKR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar">
+<a class="brand" href="../index.html">K Rithika</a>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul><li><a href="../index.html#about">About</a></li><li><a href="../index.html#education">Education</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#skills">Skills</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#certifications">Credentials</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+</div></header>
+
+<main id="main">
+<section class="dark"><div class="ph">
+<a class="back" href="../index.html#projects">&larr; All projects</a>
+<div class="kind">Academic project</div>
+<h1>Making Cloud Data Secure with an Efficient Merkle-Based Data Auditing Method</h1>
+<p class="lead">A data-auditing method that lets a data owner check that files stored in the cloud have not been altered, without trusting the storage provider.</p>
+<div class="row"><a class="pill solid" data-link="repo:merkle" hidden>View source on GitHub</a><a class="pill" href="../index.html#contact">Contact me</a></div>
+<dl class="meta"><div><dt>Type</dt><dd>Academic project</dd></div><div><dt>Status</dt><dd>Academic project</dd></div><div><dt>Stack</dt><dd>Python, FastAPI, SQLite, AES-256-GCM</dd></div></dl>
+</div></section>
+<div class="pb">
+<div class="blk"><h2>Screens</h2><div class="figs one"><figure><img src="../assets/img/merkle-audit-passed.jpg" alt="Audit passed: the challenged blocks verify against the trusted Merkle root." loading="lazy"><figcaption>Audit passed: the challenged blocks verify against the trusted Merkle root.</figcaption></figure><figure><img src="../assets/img/merkle-audit-failed.jpg" alt="Audit failed: tampered data is detected and reported." loading="lazy"><figcaption>Audit failed: tampered data is detected and reported.</figcaption></figure></div></div>
+<div class="blk"><h2>The problem</h2><p style="margin:0;max-width:640px">Once data is uploaded to the cloud, the owner cannot see whether it has been changed or corrupted. Checking every byte is slow, so an efficient way to verify integrity is needed.</p></div>
+<div class="blk"><h2>What it does</h2><ul><li>Encrypts stored data with AES-256-GCM.</li><li>Builds a Merkle tree of SHA-256 hashes over the data blocks.</li><li>Audits integrity at block level and returns a clear PASS or FAIL result.</li><li>Web dashboard to upload files, view stored files, run audits and review audit history.</li><li>Compares the audit against downloading the whole file.</li></ul></div>
+<div class="blk"><h2>Technologies</h2><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SQLite</span><span class="chip">AES-256-GCM</span><span class="chip">SHA-256</span><span class="chip">Merkle tree</span></div></div>
+<div class="blk"><h2>Status</h2><div class="note"><strong>Academic project</strong><br>Built as part of my MSc Artificial Intelligence studies. The screens above show the working application, including a passing audit and a detected tamper.</div></div>
+
+</div></main>
+<section class="dark"><div class="legal" style="padding-top:28px">&copy; 2026 K Rithika &middot; Tamil Nadu, India</div></section>
+<script src="../assets/js/links.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

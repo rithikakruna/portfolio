@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOJO DESK | K Rithika</title>
+<meta name="description" content="Karate academy management web application: students, attendance, belts, fees, receipts and reminders for one administrator.">
+<meta property="og:title" content="DOJO DESK | K Rithika"><meta property="og:description" content="Karate academy management web application: students, attendance, belts, fees, receipts and reminders for one administrator."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23060B18%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2734%27 font-family=%27Georgia%27 text-anchor=%27middle%27 fill=%27white%27%3EKR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar">
+<a class="brand" href="../index.html">K Rithika</a>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul><li><a href="../index.html#about">About</a></li><li><a href="../index.html#education">Education</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#skills">Skills</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#certifications">Credentials</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+</div></header>
+
+<main id="main">
+<section class="dark"><div class="ph">
+<a class="back" href="../index.html#projects">&larr; All projects</a>
+<div class="kind">Personal project</div>
+<h1>DOJO DESK</h1>
+<p class="lead">A web application that lets a karate academy administrator keep students, attendance, belt grading and monthly fees in one place instead of on paper or in chat groups.</p>
+<div class="row"><a class="pill solid" data-link="repo:dojo-desk" hidden>View source on GitHub</a><a class="pill" href="../index.html#contact">Contact me</a></div>
+<dl class="meta"><div><dt>Type</dt><dd>Personal project</dd></div><div><dt>Status</dt><dd>Working app, admin-only</dd></div><div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Tailwind CSS 4</dd></div></dl>
+</div></section>
+<div class="pb">
+<div class="blk"><h2>Screens</h2><div class="figs one"><figure><img src="../assets/img/dojo-desk-dashboard.jpg" alt="Administrator dashboard, shown with demo data." loading="lazy"><figcaption>Administrator dashboard, shown with demo data.</figcaption></figure></div></div>
+<div class="blk"><h2>The problem</h2><p style="margin:0;max-width:640px">Small academies often track students, attendance and fees on paper or in chat groups. Fees go unrecorded, part payments are forgotten and chasing dues is manual. DOJO DESK gives one administrator a single record with a clear audit trail.</p></div>
+<div class="blk"><h2>What it does</h2><ul><li>Admin-only sign-in with password reset by a time-limited link.</li><li>Student management with automatic admission numbers.</li><li>Attendance marked for all students at once, with corrections kept in the audit trail.</li><li>Belt levels and grading records; a passed grading updates the student&#x27;s current belt.</li><li>Monthly fees and invoices, with Cash and UPI payment recording, part payments and reversals instead of deletions.</li><li>Receipts and invoices as PDF, reports exported to Excel, and a dashboard chart.</li><li>Reminders that open WhatsApp with the message prepared for the administrator to send.</li><li>Audit history and a backup command.</li></ul></div>
+<div class="blk"><h2>Technologies</h2><div class="chips"><span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS 4</span><span class="chip">PostgreSQL (PGlite or hosted)</span><span class="chip">PDFKit</span><span class="chip">ExcelJS</span><span class="chip">Vitest</span></div></div>
+<div class="blk"><h2>Status</h2><div class="note"><strong>Working application for a single administrator.</strong><br>The features above are verified in the project&#x27;s source code. Only the administrator can sign in; there are no student, parent or staff logins. No screenshots or test results are published yet.</div></div>
+<div class="blk"><h2>Not built yet</h2><ul><li>Sibling or family combined payments in the interface (the database has a family structure, but screens bill each student individually).</li><li>Student, parent or staff logins.</li><li>File uploads for logo, photos and certificates in the hosted version.</li><li>A published demo and CI pipeline.</li></ul></div>
+</div></main>
+<section class="dark"><div class="legal" style="padding-top:28px">&copy; 2026 K Rithika &middot; Tamil Nadu, India</div></section>
+<script src="../assets/js/links.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
