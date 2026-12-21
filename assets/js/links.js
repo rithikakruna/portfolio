@@ -1,7 +1,7 @@
 // Edit this file only. Empty values stay hidden on the site, so no placeholder or fake link is ever shown.
 window.PORTFOLIO_LINKS = {
   github: "https://github.com/rithikakruna",    // e.g. "https://github.com/your-username"
-  linkedin: "",  // e.g. "https://www.linkedin.com/in/your-name"
+  linkedin: "https://www.linkedin.com/in/k-rithika-a244a5250",  // e.g. "https://www.linkedin.com/in/your-name"
   repos: {       // source-code link for each project page
     phishing: "https://github.com/rithikakruna/ai-phishing-website-detection",
     merkle: "https://github.com/rithikakruna/merkle-cloud-data-auditing",
@@ -10,3 +10,4 @@ window.PORTFOLIO_LINKS = {
     "dojo-desk": "https://github.com/rithikakruna/dojo-desk"
   }
 };
+
