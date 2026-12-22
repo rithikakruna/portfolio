@@ -6,23 +6,23 @@
 <title>DOJO DESK | K Rithika</title>
 <meta name="description" content="Karate academy management web application: students, attendance, belts, fees, receipts and reminders for one administrator.">
 <meta property="og:title" content="DOJO DESK | K Rithika"><meta property="og:description" content="Karate academy management web application: students, attendance, belts, fees, receipts and reminders for one administrator."><meta property="og:type" content="website">
-<meta name="color-scheme" content="light"><meta name="theme-color" content="#0A1226">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23fff%27/%3E%3Cpath d=%27M32 0h32v64H32z%27 fill=%27%230A1226%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-size=%2728%27 font-weight=%27700%27 font-family=%27Arial%27 text-anchor=%27middle%27 fill=%27%23F2B880%27%3EKR%3C/text%3E%3C/svg%3E">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#050914">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23050914%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-size=%2728%27 font-weight=%27700%27 font-family=%27Arial%27 text-anchor=%27middle%27 fill=%27%23F2B880%27%3EKR%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>document.documentElement.className="js"</script>
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body class="pp">
+<canvas id="gl" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><i></i></div>
 
 <header class="pill-nav"><a class="brand" href="../index.html">K <em>Rithika</em></a><a class="back" href="../index.html#projects">&larr; All projects</a></header>
 <main id="main">
-<section class="split phero">
-<div class="l"><span class="badge b-teal">Working app, admin-only</span><h1>DOJO DESK</h1>
-<div class="actions"><a class="pill solid" data-link="repo:dojo-desk" hidden>View source on GitHub</a><a class="pill dk" href="../index.html#contact">Contact me</a></div></div>
-<div class="r"><p class="lead">A web application that lets a karate academy administrator keep students, attendance, belt grading and monthly fees in one place instead of on paper or in chat groups.</p>
-<dl class="meta"><div><dt>Type</dt><dd>Personal project</dd></div><div><dt>Status</dt><dd>Working app, admin-only</dd></div><div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Tailwind CSS 4</dd></div></dl></div>
+<section class="phero"><span class="badge b-teal">Working app, admin-only</span><h1>DOJO DESK</h1>
+<p class="lead">A web application that lets a karate academy administrator keep students, attendance, belt grading and monthly fees in one place instead of on paper or in chat groups.</p>
+<div class="actions"><a class="pill solid" data-link="repo:dojo-desk" hidden>View source on GitHub</a><a class="pill" href="../index.html#contact">Contact me</a></div>
+<dl class="meta"><div><dt>Type</dt><dd>Personal project</dd></div><div><dt>Status</dt><dd>Working app, admin-only</dd></div><div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Tailwind CSS 4</dd></div></dl>
 </section>
 <div class="pb">
 <section class="blk"><h2>Screens</h2><div class="figs one"><figure><img src="../assets/img/dojo-desk-dashboard.jpg" alt="Administrator dashboard, shown with demo data." loading="lazy"><figcaption>Administrator dashboard, shown with demo data.</figcaption></figure></div></section>
@@ -36,6 +36,8 @@
 <footer class="legal"><span>&copy; 2026 K Rithika</span><span>Tamil Nadu, India</span></footer>
 <button class="totop" id="totop" type="button" aria-label="Back to top" hidden>&uarr;</button>
 <script src="../assets/js/links.js"></script>
+<script src="../assets/js/vendor/three.min.js" defer></script>
+<script src="../assets/js/scene.js" defer></script>
 <script src="../assets/js/main.js"></script>
 </body>
 </html>
