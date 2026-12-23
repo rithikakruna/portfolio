@@ -7,10 +7,11 @@
   });
   var nav = document.getElementById("nav"), btn = document.getElementById("menu");
   if (btn) {
-    btn.addEventListener("click", function () {
-      var o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", o); document.body.classList.toggle("navopen", o);
-    });
-    nav.addEventListener("click", function (e) { if (e.target.tagName === "A") { nav.classList.remove("open"); document.body.classList.remove("navopen"); btn.setAttribute("aria-expanded", false); } });
+    var setOpen = function (o) { nav.classList.toggle("open", o); document.body.classList.toggle("navopen", o); btn.setAttribute("aria-expanded", o); btn.textContent = o ? "Close" : "Menu"; };
+    btn.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+    window.addEventListener("resize", function () { if (window.innerWidth >= 900) setOpen(false); });
   }
   var io = "IntersectionObserver" in window && new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
