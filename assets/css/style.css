@@ -13,7 +13,8 @@ em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:40
 .wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
 
 /* nav */
-.pill-nav{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:80;display:flex;align-items:center;gap:22px;padding:7px 8px 7px 22px;background:rgba(8,14,32,.62);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:999px;box-shadow:0 10px 34px rgba(0,0,0,.45),0 0 0 1px var(--line)}
+.pill-nav{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:80;display:flex;align-items:center;gap:22px;padding:7px 8px 7px 22px;border-radius:999px;box-shadow:0 10px 34px rgba(0,0,0,.45),0 0 0 1px var(--line)}
+.pill-nav:before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(8,14,32,.62);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .brand{font-weight:800;font-size:17px;letter-spacing:-.01em;white-space:nowrap}.brand em{font-size:21px;color:var(--amber)}
 nav ul{list-style:none;margin:0;padding:0;display:flex;gap:2px}
 nav a{display:block;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:600;color:#C5CEEA;transition:background .2s,color .2s}
@@ -144,7 +145,7 @@ ul.pending li:before{content:"";position:absolute;left:2px;top:.95em;width:12px;
 @media (max-width:899px){
  .pill-nav{left:12px;right:12px;translate:none;justify-content:space-between;padding:6px 6px 6px 18px}
  .menu{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border:0;border-radius:999px;background:var(--amber);color:#0A1226;font:700 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;position:relative;z-index:90}
- nav{position:fixed;inset:0;z-index:85;background:rgba(5,9,20,.97);display:none;padding:96px 24px 24px;overflow-y:auto}
+ nav{position:fixed;inset:0;z-index:85;background:rgba(5,9,20,.985);display:none;padding:96px 24px 24px;overflow-y:auto}
  nav.open{display:block}
  nav ul{flex-direction:column;gap:4px}nav a{color:#fff;font-size:24px;font-weight:700;padding:12px 8px;border-radius:12px}nav a.on{background:rgba(242,184,128,.2);color:#fff}
  .hero{grid-template-columns:1fr;padding-top:100px;padding-bottom:70px;gap:40px}
@@ -254,3 +255,7 @@ ul.pending li:before{content:"";position:absolute;left:2px;top:.95em;width:12px;
 .cert:after{display:none}
 .cta2{background:linear-gradient(135deg,rgba(24,38,86,.72),rgba(8,14,32,.78))}
 @media (min-width:1000px){.certs{grid-template-columns:repeat(5,1fr)}}
+
+/* v6.1: menu fix - blur lives on a pseudo-element so the fixed mobile overlay is not clipped to the pill */
+body.navopen{overflow:hidden}
+@media (max-width:899px){nav.open{display:block;height:100dvh}.pill-nav .menu[aria-expanded=true]{background:#fff}}
