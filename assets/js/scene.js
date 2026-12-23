@@ -13,7 +13,7 @@
 
   var scene = new T.Scene(), cam = new T.PerspectiveCamera(48, 1, 0.1, 100);
   cam.position.set(0, 0, 9);
-  var amber = new T.Color("#F2B880"), teal = new T.Color("#5EEAD4"), copper = new T.Color("#E8743B"), blue = new T.Color("#7C9CFF");
+  var amber = new T.Color("#0F766E"), teal = new T.Color("#14B8A6"), copper = new T.Color("#0E7490"), blue = new T.Color("#2F6F9F");
   var palette = [amber, teal, blue, copper, amber];
   var col = new T.Color(amber);
 
@@ -31,7 +31,7 @@
   rig.add(nodes);
 
   // inner core: counter-rotating octahedron
-  var core = new T.LineSegments(new T.EdgesGeometry(new T.OctahedronGeometry(1.25, 0)), new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 }));
+  var core = new T.LineSegments(new T.EdgesGeometry(new T.OctahedronGeometry(1.25, 0)), new T.LineBasicMaterial({ color: 0x16212B, transparent: true, opacity: 0.8 }));
   rig.add(core);
   var glow = new T.Mesh(new T.SphereGeometry(0.42, 24, 24), new T.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.9 }));
   rig.add(glow);
@@ -40,7 +40,7 @@
   var ringMat = new T.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.45 });
   var r1 = new T.Mesh(new T.TorusGeometry(3.7, 0.012, 8, 160), ringMat), r2 = new T.Mesh(new T.TorusGeometry(4.3, 0.01, 8, 160), ringMat);
   r1.rotation.x = 1.2; r2.rotation.set(0.5, 0.9, 0); rig.add(r1, r2);
-  var moon = new T.Mesh(new T.SphereGeometry(0.06, 12, 12), new T.MeshBasicMaterial({ color: 0xffffff })); rig.add(moon);
+  var moon = new T.Mesh(new T.SphereGeometry(0.06, 12, 12), new T.MeshBasicMaterial({ color: 0x16212B })); rig.add(moon);
 
   // starfield
   var N = small ? 700 : 1800, pos = new Float32Array(N * 3);
@@ -49,7 +49,7 @@
     pos[i * 3] = r * Math.sin(b) * Math.cos(a); pos[i * 3 + 1] = (Math.random() - 0.5) * 60; pos[i * 3 + 2] = r * Math.cos(b) - 8;
   }
   var sg = new T.BufferGeometry(); sg.setAttribute("position", new T.BufferAttribute(pos, 3));
-  var stars = new T.Points(sg, new T.PointsMaterial({ color: 0xaebfe8, size: 0.035, transparent: true, opacity: 0.8, depthWrite: false }));
+  var stars = new T.Points(sg, new T.PointsMaterial({ color: 0x6FA9A2, size: 0.035, transparent: true, opacity: 0.55, depthWrite: false }));
   scene.add(stars);
 
   var W = 0, H = 0, prog = 0, tProg = 0, mx = 0, my = 0, tmx = 0, tmy = 0, clock = new T.Clock(), run = true, aspect = 1;
@@ -63,7 +63,7 @@
   addEventListener("pointermove", function (e) { tmx = e.clientX / innerWidth - 0.5; tmy = e.clientY / innerHeight - 0.5; }, { passive: true });
   document.addEventListener("visibilitychange", function () { run = !document.hidden; if (run) loop(); });
   size(); onScroll(); prog = tProg;
-  function calm() { var base = (small || document.body.classList.contains('pp')) ? 0.5 : 1, o = base * (1 - 0.45 * Math.min(1, prog * 9)); wire.material.opacity = 0.34 * o; nodeMat.opacity = 0.95 * o; core.material.opacity = 0.8 * o; glow.material.opacity = 0.9 * o; ringMat.opacity = 0.45 * o; }
+  function calm() { var base = small ? 0.5 : (document.body.classList.contains('pp') ? 0.35 : 1), o = base * (1 - 0.62 * Math.min(1, prog * 9)); wire.material.opacity = 0.42 * o; nodeMat.opacity = 0.95 * o; core.material.opacity = 0.8 * o; glow.material.opacity = 0.6 * o; ringMat.opacity = 0.5 * o; }
   calm();
 
   function mix(a, b, t) { return a + (b - a) * t; }
