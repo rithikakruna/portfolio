@@ -1,4 +1,4 @@
-/* Original procedural 3D models, one per project. Conceptual illustrations built from the project descriptions, not output of the apps. */
+/* Original procedural 3D models, one per project. */
 (function () {
   if (!window.THREE) return;
   var T = THREE, RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
