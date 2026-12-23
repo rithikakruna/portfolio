@@ -46,6 +46,16 @@
       try { var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var ok = document.execCommand("copy"); document.body.removeChild(ta); done(ok); } catch (e) { done(false); }
     });
   });
+  // hero text leans toward the cursor
+  var hin = document.querySelector(".hin");
+  if (hin && !matchMedia("(prefers-reduced-motion:reduce)").matches && matchMedia("(hover:hover)").matches) {
+    addEventListener("pointermove", function (e) { if (scrollY > innerHeight) return; hin.style.transform = "perspective(1100px) rotateY(" + ((e.clientX / innerWidth - .5) * 5).toFixed(2) + "deg) rotateX(" + ((.5 - e.clientY / innerHeight) * 3).toFixed(2) + "deg)"; }, { passive: true });
+  }
+  // cursor spotlight on glass cards
+  document.querySelectorAll(".fact,.role,.lg,.cert,.cta2,.lab-info").forEach(function (c) {
+    c.classList.add("spot");
+    c.addEventListener("pointermove", function (e) { var b = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - b.left + "px"); c.style.setProperty("--my", e.clientY - b.top + "px"); });
+  });
   // 3D tilt on project cards (skipped for reduced motion and touch)
   if (!matchMedia("(prefers-reduced-motion:reduce)").matches && matchMedia("(hover:hover)").matches) {
     document.querySelectorAll(".card,.frame").forEach(function (c) {

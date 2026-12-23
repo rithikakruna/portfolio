@@ -259,3 +259,39 @@ ul.pending li:before{content:"";position:absolute;left:2px;top:.95em;width:12px;
 /* v6.1: menu fix - blur lives on a pseudo-element so the fixed mobile overlay is not clipped to the pill */
 body.navopen{overflow:hidden}
 @media (max-width:899px){nav.open{display:block;height:100dvh}.pill-nav .menu[aria-expanded=true]{background:var(--ink);color:#fff}}
+
+/* 3D lab and models */
+.lab{margin:6px 0 60px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{min-height:42px;padding:0 18px;border:1.5px solid rgba(22,33,43,.25);border-radius:999px;background:rgba(255,255,255,.6);color:var(--ink);font:700 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.tabs button:hover{transform:translateY(-2px);border-color:var(--amber)}
+.tabs button[aria-selected=true]{background:var(--amber);border-color:var(--amber);color:#fff}
+.stage{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:stretch}
+.m3d{position:relative;min-height:460px;border-radius:30px;border:1px solid var(--line);overflow:hidden;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.96),rgba(221,238,234,.72) 72%),linear-gradient(rgba(22,33,43,.05) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(22,33,43,.05) 1px,transparent 1px) 0 0/34px 34px;box-shadow:0 30px 70px rgba(22,33,43,.14),inset 0 0 0 1px rgba(255,255,255,.7)}
+.m3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.m3d canvas:active{cursor:grabbing}
+.m3d-hint{position:absolute;left:18px;top:14px;margin:0;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--mute);pointer-events:none}
+.m3d-status{position:absolute;left:14px;right:14px;bottom:14px;margin:0;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px var(--line);font-size:13.5px;font-weight:600;line-height:1.45;pointer-events:none}
+.m3d.nogl canvas{display:none}.m3d.nogl:before{content:"3D view needs WebGL. See the project page for screenshots.";position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;color:var(--mute);font-weight:600}
+.lab-info{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:32px;border-radius:30px;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(22,33,43,.1)}
+.lab-info h3{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.15;letter-spacing:-.02em}
+.lab-info p{margin:0;color:var(--mute)}
+.lab-info small{color:var(--mute);font-size:12px;line-height:1.5;border-top:1px solid var(--line);padding-top:12px}
+.pm{margin-top:34px;min-height:400px}
+@media (max-width:899px){.stage{grid-template-columns:1fr}.m3d{min-height:380px}.lab-info{padding:24px}}
+
+/* cursor spotlight and drifting aurora */
+.spot{position:relative;overflow:hidden}
+.spot:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(20,184,166,.18),transparent 70%);opacity:0;transition:opacity .3s}
+.spot:hover:after{opacity:1}
+body:before{content:'';position:fixed;inset:-20vmax;z-index:0;pointer-events:none;background:radial-gradient(34vmax 34vmax at 18% 22%,rgba(20,184,166,.16),transparent 70%),radial-gradient(30vmax 30vmax at 82% 70%,rgba(232,116,59,.10),transparent 70%);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4vmax,-3vmax,0) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){body:before{animation:none}}
+
+/* front page 3D */
+.hero3d{position:absolute;inset:-50px -50px;min-height:0;z-index:4;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;pointer-events:none}
+.hero3d canvas{pointer-events:none;cursor:default}
+.hero3d .m3d-status,.hero3d .m3d-hint{display:none}
+.sk3d{min-height:520px;margin-bottom:30px}
+.hin{transition:transform .25s ease-out;will-change:transform}
+@media (max-width:899px){.hero3d{inset:-30px 0}.sk3d{min-height:420px}}
